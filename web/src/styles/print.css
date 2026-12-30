@@ -1,0 +1,26 @@
+/* print: only the slips */
+#slip { display: none; }
+@media print {
+  body.printing { background: #fff; padding: 0; }
+  body.printing > :not(#slip) { display: none !important; }
+  body.printing #slip { display: block; color: #000; font-size: 9pt; line-height: 1.25; column-gap: 6mm; column-rule: 1px dashed #777; }
+  #slip.A4 { columns: 3; }
+  #slip.A5 { columns: 2; }
+  .slip { break-inside: avoid; padding: 1.5mm 0; border-bottom: 1px dashed #777; }
+  :is(.slip-head, .slip-who, .slip-total) { display: flex; justify-content: space-between; align-items: baseline; gap: 2mm; }
+  .slip-branch { margin: 0 0 .5mm; font-size: 8pt; overflow-wrap: anywhere; }
+  .slip-branch strong { margin-right: 1.5mm; }
+  .slip-who span:first-child { min-width: 0; overflow-wrap: anywhere; }
+  .slip-who span:last-child { white-space: nowrap; }
+  .slip-head strong { font-size: 13pt; overflow-wrap: anywhere; }
+  .slip-head span { white-space: nowrap; }
+  .slip table { width: 100%; border-collapse: collapse; margin: .5mm 0; }
+  .slip th { font-weight: 400; text-align: left; padding: .3mm 0; overflow-wrap: anywhere; }
+  .slip th span { font-size: 7pt; display: inline-block; } /* moves to its own line as a whole when it does not fit */
+  .slip td { width: 1%; text-align: right; white-space: nowrap; padding: .3mm 0 .3mm 1mm; vertical-align: top; }
+  .slip-total { font-weight: 700; font-size: 10.5pt; border-top: 1px solid #000; padding-top: .5mm; white-space: nowrap; }
+  .slip-qr { display: grid; justify-items: center; gap: .6mm; margin-top: 1mm; break-inside: avoid; }
+  .slip-qr svg { width: 26mm; height: 26mm; }
+  #slip.A5 .slip-qr svg { width: 22mm; height: 22mm; }
+  .slip-qr p { font-size: 6.5pt; line-height: 1.2; text-align: center; overflow-wrap: anywhere; margin: 0; }
+}

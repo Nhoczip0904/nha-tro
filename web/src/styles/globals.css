@@ -1,0 +1,349 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Brand green (#0f5a56 / #0f6e66 / #eef7f5). Status: owe = red, paid = brand, todo = white + zinc border,
+   vacant = zinc-50 dashed, closing = violet. Light and dark are CSS variables; the `dark` class on <html> flips them. */
+:root {
+  --radius: 0.625rem;
+  --background: #ffffff;
+  --foreground: #18181b;
+  --card: #ffffff;
+  --card-foreground: #18181b;
+  --popover: #ffffff;
+  --popover-foreground: #18181b;
+  --primary: #0f5a56;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #52525b;
+  --accent: #eef7f5;
+  --accent-foreground: #0a4441;
+  --destructive: #b91c1c;
+  --border: #e4e4e7;
+  --input: #d4d4d8;
+  --ring: #0f6e66;
+  --owe: #d9675d;
+  --owe-foreground: #1f0705;
+  --owe-text: #b4462f;
+  --closing: #7c3aed;
+  --chart-1: #0f6e66;
+  --chart-2: #5fa99d;
+  --bar: var(--chart-1); /* BarChart series colors */
+  --bar-2: var(--chart-2);
+  --spent: #d97706; /* money out, next to --bar; tells apart in light, dark and colour blindness */
+}
+
+.dark {
+  --background: #0c1718;
+  --foreground: #e8f5f1;
+  --card: #122524;
+  --card-foreground: #e8f5f1;
+  --popover: #122524;
+  --popover-foreground: #e8f5f1;
+  --primary: #57d0b7;
+  --primary-foreground: #04312b;
+  --secondary: #1b3332;
+  --secondary-foreground: #e8f5f1;
+  --muted: #17302f;
+  --muted-foreground: #9fc6be;
+  --accent: #1d3c3a;
+  --accent-foreground: #cdeee6;
+  --destructive: #f87171;
+  --border: #294846;
+  --input: #3a5d5a;
+  --ring: #57d0b7;
+  --owe: #e8847a;
+  --owe-foreground: #1f0705;
+  --owe-text: #f09b91;
+  --closing: #a78bfa;
+  --chart-1: #57d0b7;
+  --chart-2: #3f8f83;
+}
+
+/* Signed-out screens (app/AuthScreen.tsx): field edges that show (3:1), the mockup's sheet colour behind a narrow
+   screen's card, and the picture strip's height, smaller when the keyboard is up. */
+.auth {
+  --input: #8b8b94;
+  --strip: clamp(96px, 27svh, 216px);
+}
+.dark .auth {
+  --input: #5f8d88;
+}
+
+/* Branch colours (features/branches/colors.ts): a pale background and the text that goes on it. */
+.tone-cyan {
+  --tone: #bdeef5;
+  --tone-ink: #0b5563;
+}
+.tone-mint {
+  --tone: #c8efcf;
+  --tone-ink: #1f5a2e;
+}
+.tone-sky {
+  --tone: #cddfff;
+  --tone-ink: #23468c;
+}
+.tone-lavender {
+  --tone: #e0d4fb;
+  --tone-ink: #54309a;
+}
+.tone-pink {
+  --tone: #fbd3e6;
+  --tone-ink: #8a1f5a;
+}
+.tone-sand {
+  --tone: #e9ddc9;
+  --tone-ink: #5f4522;
+}
+.tone-gray {
+  --tone: #dbe1e8;
+  --tone-ink: #374352;
+}
+.dark .tone-cyan {
+  --tone: #113f48;
+  --tone-ink: #a9e6ef;
+}
+.dark .tone-mint {
+  --tone: #1c4327;
+  --tone-ink: #b5e6bf;
+}
+.dark .tone-sky {
+  --tone: #233a66;
+  --tone-ink: #bfd3ff;
+}
+.dark .tone-lavender {
+  --tone: #3b2c66;
+  --tone-ink: #d6c7fb;
+}
+.dark .tone-pink {
+  --tone: #572343;
+  --tone-ink: #f8c3dc;
+}
+.dark .tone-sand {
+  --tone: #4a3a22;
+  --tone-ink: #e8d6b8;
+}
+.dark .tone-gray {
+  --tone: #333d49;
+  --tone-ink: #d3dbe4;
+}
+
+@theme inline {
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-owe: var(--owe);
+  --color-owe-foreground: var(--owe-foreground);
+  --color-owe-text: var(--owe-text);
+  --color-closing: var(--closing);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-brand-50: #eef7f5;
+  --color-brand-100: #d3ede7;
+  --color-brand-200: #a7dbd1;
+  --color-brand-300: #6fc0b2;
+  --color-brand-500: #1b8577;
+  --color-brand-600: #0f6e66;
+  --color-brand-700: #0f5a56;
+  --color-brand-800: #0a4441;
+  --color-brand-900: #07322f;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    margin: 0;
+    overflow-x: hidden;
+  }
+  .icon {
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .sr {
+    @apply sr-only;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Working pages (app/Backdrop.tsx): faint enough for text straight on the page, strongest at the lower edge. */
+.scene-page {
+  opacity: 0.3;
+  mask-image: linear-gradient(to top, #000 25%, transparent);
+}
+.dark .scene-page {
+  opacity: 0.25;
+}
+
+/* Branch picker map pins (Leaflet divIcon, outside React): name chip above a pin, in the branch
+   colour; the hot one is inverted, with a pulsing ring. */
+.pin {
+  position: relative;
+  width: 0;
+  height: 0;
+  animation: pin-drop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+.pin-chip {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--tone);
+  background: var(--tone);
+  color: var(--tone-ink);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.2);
+}
+.pin-dot {
+  position: absolute;
+  left: -11px;
+  top: -26px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--tone-ink);
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+}
+/* The map tiles stay light in the dark theme: the pale dot needs a dark edge there. */
+.dark .pin-dot {
+  border-color: var(--tone);
+}
+.pin.hot .pin-chip {
+  background: var(--tone-ink);
+  color: var(--tone);
+  border-color: var(--tone-ink);
+}
+.pin.hot .pin-dot::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--tone-ink);
+  animation: pin-pulse 1.4s ease-out infinite;
+}
+.leaflet-marker-icon:focus-visible .pin-dot {
+  outline: 3px solid var(--ring);
+}
+@keyframes pin-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pin-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pin,
+  .pin.hot .pin-dot::after {
+    animation: none;
+  }
+}
+
+/* 44px targets on the branch maps: zoom buttons and pins (the dot gets an invisible padded hit area). */
+.leaflet-container .leaflet-bar a,
+.leaflet-container.leaflet-touch .leaflet-bar a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+}
+.pin-dot::before {
+  content: '';
+  position: absolute;
+  inset: -14px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* BarChart: each month's bars rise from the axis, once. */
+  .bar-grow {
+    animation: bar-grow 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  @keyframes bar-grow {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  /* The "đã thu" fold opens and closes smoothly; a browser without ::details-content just opens it. */
+  .room-fold {
+    interpolate-size: allow-keywords;
+  }
+  .room-fold::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      block-size 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      content-visibility 220ms allow-discrete;
+  }
+  .room-fold[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}

@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NhaTro/NhaTro.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NhaTro.Tests/NhaTro.Tests.csproj" />
+  </Folder>
+</Solution>

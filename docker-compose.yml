@@ -1,0 +1,21 @@
+name: nha-tro
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    # terse: lỗi trùng CCCD không ghi giá trị vào log
+    command: ["postgres", "-c", "log_error_verbosity=terse"]
+    environment:
+      POSTGRES_DB: nhatro
+      POSTGRES_USER: nhatro
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Thieu POSTGRES_PASSWORD trong .env}
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U nhatro -d nhatro"]
+      interval: 2s
+      retries: 30
+volumes:
+  data:
